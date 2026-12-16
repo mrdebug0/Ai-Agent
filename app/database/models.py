@@ -57,3 +57,17 @@ class AnthropicArticle(Base):
         default=lambda: datetime.now(timezone.utc),
         nullable=False,
     )
+
+
+class NewsDigest(Base):
+    __tablename__ = "news_digests"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    headline: Mapped[str] = mapped_column(String(500), nullable=False)
+    markdown_content: Mapped[str] = mapped_column(Text, nullable=False)
+    item_count: Mapped[int] = mapped_column(default=0, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )
